@@ -194,15 +194,15 @@ Hit on g (g has cost/size = 2 and H = 11, and it is the head of queue 2)
 
 **Objective:** Assign key-value pairs with similar cost-to-size values to the same LRU queue AND values that have different orders of magnitude should remain distinct.
 
-**Solution 1: Convert to an integer.** Divide cost/size by a lower bound on the smallest possible ratio (1 / max size), which means multiplying by the largest size seen so far. This keeps values below 1 from all rounding to 0.
+**Step 1: Convert to an integer.** Divide cost/size by a lower bound on the smallest possible ratio (1 / max size), which means multiplying by the largest size seen so far, then round to the nearest integer. This keeps values below 1 from all rounding to 0.
 
-**Solution 2: Round using the high-order bits.** Keep only the top p bits and zero out the rest. Similar values merge into one queue, while values of different orders of magnitude stay distinct.
+**Step 2: Round using the high-order bits.** Keep only the top p bits and zero out the rest. Similar values merge into one queue, while values of different orders of magnitude stay distinct. Step 2 operates on bits, so it needs the integer from Step 1.
 
 
 
 **[Regular rounding v.s. CAMP's rounding]**
 
-Preserve only the p most significant bits starting with b, the highest order bit that is not zero. If b is less than p then the value is not rounded.
+Preserve only the p most significant bits starting with b, the highest order bit that is not zero. If b ≤ p then the value is not rounded.
 
 e.g. p=4
 
