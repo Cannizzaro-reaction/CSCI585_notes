@@ -19,9 +19,8 @@
 
 * Focus of Raft: understandability, implementation
 
-  * How to improve understandability? 1. Decomposition (Raft separates leader election, log replication, and safety); 2. State space reduction (fewer possible states to reason about, e.g., logs can’t have holes; limit how logs can become 
+  * How to improve understandability? 1. Decomposition (Raft separates leader election, log replication, and safety); 2. State space reduction (fewer possible states to reason about, e.g., logs can’t have holes; limit how logs can become inconsistent)
 
-    inconsistent)
 
 
 
@@ -248,6 +247,7 @@ To bring a follower’s log into consistency with its own, the leader must find 
 * Rule: a leader only commits entries from its **current term** by **counting replicas**; earlier entries are **committed indirectly**
   * Committed indirectly: an older entry is never committed by counting its own replicas; it becomes committed when a later entry from the current term is committed (by Log Matching Property, all preceding entries are committed too)
 * Raft keeps an entry’s original term number when replicating it → easier to reason about, fewer entries to resend
+* **Majority ≠ committed** (previous-term entries): a candidate whose last log term is higher can still win and overwrite the entry, as in (c)→(d).
 
 
 
