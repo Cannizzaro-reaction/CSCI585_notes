@@ -204,21 +204,11 @@ reduce (k2, list(v2))  → list(v2)
 
 **Deterministic map/reduce → same output as a non-faulting sequential execution**
 
-- Atomic commits:
+- Atomic commits: each task writes private temp files, and only one execution per task gets committed.
 
-   each task writes 
-
-  private temp files
-
-  , and only 
-
-  one execution per task
-
-   gets committed.
-
-  - **Map:** a mapper commits by sending the master a completion message (with its R file names). The master **accepts the first one and ignores duplicates**.
-  - **Reduce:** a reducer commits by **atomic rename** (see Race condition).
-
+   - **Map:** a mapper commits by sending the master a completion message (with its R file names). The master **accepts the first one and ignores duplicates**.
+- **Reduce:** a reducer commits by **atomic rename** (see Race condition).
+  
 - Since the functions are deterministic, re-execution produces the same output, so the result equals "each task ran exactly once".
 
 **Non-deterministic map/reduce → weaker semantics**
