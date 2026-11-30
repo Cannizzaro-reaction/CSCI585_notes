@@ -274,6 +274,8 @@ flowchart LR
 
 **When to Call QaRead?** Calling QaRead ***during* the RDBMS transaction** is better than calling it *before*. Q leases are then held for a shorter time, since the session doesn’t wait for the slow RDBMS while holding them, so conflicts and session restarts drop sharply and write sessions don’t starve.
 
+<img src="week11_assets/IQ_refresh.png" alt="architecture" width="400">
+
 
 
 #### IQ Framework -- Incremental Update
